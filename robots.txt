@@ -3,6 +3,7 @@ Allow: /
 Disallow: /cart/
 Disallow: /checkout/
 Disallow: /pay/
+Disallow: /api/
 Disallow: /_build/
 
 Sitemap: https://awsaccounts.net/sitemap.xml

@@ -392,13 +392,17 @@
     }
   }
 
-  /* ---------- Demo forms ---------- */
-  $$("[data-demo-form]").forEach(function (f) {
+  /* ---------- Contact form → email (api/notify.php) ---------- */
+  $$("[data-contact]").forEach(function (f) {
     f.addEventListener("submit", function (e) {
       e.preventDefault();
-      var m = $(".form-msg", f);
-      if (m) m.classList.add("show");
-      f.reset();
+      var m = $(".form-msg", f), b = $("button", f), v = function (s) { return $(s, f).value.trim(); };
+      var say = function (t, bad) { m.textContent = t; m.classList.toggle("is-bad", !!bad); m.classList.add("show"); b.disabled = false; };
+      b.disabled = true;
+      fetch(f.getAttribute("action"), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ event: "contact", name: v("#n"), email: v("#e"), subject: v("#s"), message: v("#m"), website: v("[name=website]") }) })
+        .then(function (r) { if (!r.ok) throw Error(r.status); return r.json(); })
+        .then(function (j) { if (!j.ok) throw Error("failed"); f.reset(); say("Thank you. Your message is sent, and we will reply by email."); })
+        .catch(function () { say("Your message could not be sent. Please write to us on Telegram or WhatsApp.", true); });
     });
   });
 

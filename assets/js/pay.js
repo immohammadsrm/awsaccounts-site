@@ -85,7 +85,10 @@
       var n = Math.ceil(+(order.total / rate * Math.pow(10, c.dp)).toFixed(4)) + 1 + Math.floor(Math.random() * c.jit);
       var q = { coin: c.id, n: n, rate: rate, at: Date.now(), exp: Date.now() + LOCK };
       return (RPC[c.chain] && c.chain !== "sol" ? rpc(c.chain, "eth_blockNumber", []).then(function (b) { q.block = parseInt(b, 16); }, function () {}) : Promise.resolve()).then(function () {
-        order.quotes = (order.quotes || []).concat(q).slice(-20); save(); return q;
+        var again = order.quotes && order.quotes.length;
+        order.quotes = (order.quotes || []).concat(q).slice(-20); save();
+        if (again && order.coin === c.id) notify("new_amount");
+        return q;
       });
     });
   }
@@ -205,11 +208,14 @@
     });
   }
 
-  /* ---------- Tell the shop (only if an order endpoint is set in data.js) ---------- */
-  function notify(event) {
+  /* ---------- Email the shop (api/notify.php) ---------- */
+  function notify(event, tries) {
     if (!cfg.endpoint) return;
-    var c = coinOf(order.coin), q = myQuotes(c).pop();
-    getJSON(cfg.endpoint, { event: event, order: order.id, email: order.email, contact: order.handle, items: itemText(), total_usd: order.total, coin: c.sym + " " + c.net, amount: q ? fmt(q.n, c.dp) : "", tx: order.tx || "" }).catch(function () {});
+    var c = coinOf(order.coin), q = (order.quotes || []).filter(function (x) { return x.coin === c.id; }).pop();
+    var body = { event: event, order: order.id, email: order.email, contact: order.handle, items: order.items, total_usd: order.total, coin: c.id, amount: order.got || (q ? fmt(q.n, c.dp) : ""), tx: order.tx || "" };
+    getJSON(cfg.endpoint, body).then(function (j) { if (!j.ok) throw Error("not sent"); }).catch(function (e) {
+      if (!/HTTP 4/.test(e.message) && (tries || 0) < 3) setTimeout(function () { notify(event, (tries || 0) + 1); }, 15000);
+    });
   }
   function itemText() { return order.items.map(function (i) { return i.qty + " x " + i.name + (i.variant ? " (" + i.variant + ")" : ""); }).join(", "); }
 

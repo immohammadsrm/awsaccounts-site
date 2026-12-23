@@ -416,6 +416,7 @@ textarea.input{height:auto;min-height:140px;padding:.9rem 1rem;resize:vertical}
 .input:focus{outline:0;border-color:var(--emperor);box-shadow:0 0 0 3px rgba(101,41,178,.15)}
 .form-msg{padding:1rem;border:1px solid var(--ok);color:var(--ok);font-size:14px;display:none}
 .form-msg.show{display:block}
+.form-msg.is-bad{border-color:var(--danger);color:var(--danger)}
 
 /* ---------- Footer ---------- */
 .foot{position:relative;background:var(--pot);color:rgba(233,230,255,.7);overflow:hidden;isolation:isolate}
