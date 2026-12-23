@@ -1,0 +1,130 @@
+# Apache / LiteSpeed (cPanel hosting)
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# /index.html → / (only when a visitor typed it, so it cannot loop)
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+RewriteRule ^index\.html$ / [R=301,L]
+# force trailing slash on folder URLs (/about → /about/)
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(.*[^/])$ /$1/ [R=301,L]
+</IfModule>
+# old .html and -accounts URLs → new clean URLs
+Redirect 301 /shop.html /shop/
+Redirect 301 /cloud-services.html /cloud-services/
+Redirect 301 /cart.html /cart/
+Redirect 301 /checkout.html /checkout/
+Redirect 301 /about.html /about/
+Redirect 301 /contact.html /contact/
+Redirect 301 /privacy-policy.html /privacy-policy/
+Redirect 301 /refund-policy.html /refund-policy/
+Redirect 301 /terms.html /terms/
+Redirect 301 /aws-credit-accounts.html /aws-credit-accounts/
+Redirect 301 /aws-credit-account.html /aws-credit-accounts/
+Redirect 301 /aws-credit-account/ /aws-credit-accounts/
+Redirect 301 /products/free-trial-aws-accounts.html /products/free-trial-aws-accounts/
+Redirect 301 /products/free-trial-aws-account.html /products/free-trial-aws-accounts/
+Redirect 301 /products/free-trial-aws-account/ /products/free-trial-aws-accounts/
+Redirect 301 /products/32vcpus-aws-accounts.html /products/32vcpus-aws-accounts/
+Redirect 301 /products/32vcpus-aws-account.html /products/32vcpus-aws-accounts/
+Redirect 301 /products/32vcpus-aws-account/ /products/32vcpus-aws-accounts/
+Redirect 301 /products/64vcpus-aws-accounts.html /products/64vcpus-aws-accounts/
+Redirect 301 /products/64vcpus-aws-account.html /products/64vcpus-aws-accounts/
+Redirect 301 /products/64vcpus-aws-account/ /products/64vcpus-aws-accounts/
+Redirect 301 /products/10-rpm-ai-aws-accounts.html /products/10-rpm-ai-aws-accounts/
+Redirect 301 /products/10-rpm-ai-aws-account.html /products/10-rpm-ai-aws-accounts/
+Redirect 301 /products/10-rpm-ai-aws-account/ /products/10-rpm-ai-aws-accounts/
+Redirect 301 /products/50-rpm-ai-aws-accounts.html /products/50-rpm-ai-aws-accounts/
+Redirect 301 /products/50-rpm-ai-aws-account.html /products/50-rpm-ai-aws-accounts/
+Redirect 301 /products/50-rpm-ai-aws-account/ /products/50-rpm-ai-aws-accounts/
+Redirect 301 /products/10k-rpm-ai-aws-accounts.html /products/10k-rpm-ai-aws-accounts/
+Redirect 301 /products/10k-rpm-ai-aws-account.html /products/10k-rpm-ai-aws-accounts/
+Redirect 301 /products/10k-rpm-ai-aws-account/ /products/10k-rpm-ai-aws-accounts/
+Redirect 301 /products/1k-credits-aws-accounts.html /products/1k-credits-aws-accounts/
+Redirect 301 /products/1k-credits-aws-account.html /products/1k-credits-aws-accounts/
+Redirect 301 /products/1k-credits-aws-account/ /products/1k-credits-aws-accounts/
+Redirect 301 /products/5k-credits-aws-accounts.html /products/5k-credits-aws-accounts/
+Redirect 301 /products/5k-credits-aws-account.html /products/5k-credits-aws-accounts/
+Redirect 301 /products/5k-credits-aws-account/ /products/5k-credits-aws-accounts/
+Redirect 301 /products/10k-credits-aws-accounts.html /products/10k-credits-aws-accounts/
+Redirect 301 /products/10k-credits-aws-account.html /products/10k-credits-aws-accounts/
+Redirect 301 /products/10k-credits-aws-account/ /products/10k-credits-aws-accounts/
+Redirect 301 /products/25k-credits-aws-accounts.html /products/25k-credits-aws-accounts/
+Redirect 301 /products/25k-credits-aws-account.html /products/25k-credits-aws-accounts/
+Redirect 301 /products/25k-credits-aws-account/ /products/25k-credits-aws-accounts/
+Redirect 301 /products/100k-credits-aws-accounts.html /products/100k-credits-aws-accounts/
+Redirect 301 /products/100k-credits-aws-account.html /products/100k-credits-aws-accounts/
+Redirect 301 /products/100k-credits-aws-account/ /products/100k-credits-aws-accounts/
+Redirect 301 /products/200k-credits-aws-accounts.html /products/200k-credits-aws-accounts/
+Redirect 301 /products/200k-credits-aws-account.html /products/200k-credits-aws-accounts/
+Redirect 301 /products/200k-credits-aws-account/ /products/200k-credits-aws-accounts/
+Redirect 301 /products/buy-akamai-connected-accounts.html /products/buy-akamai-connected-accounts/
+Redirect 301 /products/buy-akamai-connected-account.html /products/buy-akamai-connected-accounts/
+Redirect 301 /products/buy-akamai-connected-account/ /products/buy-akamai-connected-accounts/
+Redirect 301 /products/buy-alibaba-cloud-accounts.html /products/buy-alibaba-cloud-accounts/
+Redirect 301 /products/buy-alibaba-cloud-account.html /products/buy-alibaba-cloud-accounts/
+Redirect 301 /products/buy-alibaba-cloud-account/ /products/buy-alibaba-cloud-accounts/
+Redirect 301 /products/buy-amazon-ses-accounts.html /products/buy-amazon-ses-accounts/
+Redirect 301 /products/buy-amazon-ses-account.html /products/buy-amazon-ses-accounts/
+Redirect 301 /products/buy-amazon-ses-account/ /products/buy-amazon-ses-accounts/
+Redirect 301 /products/buy-atlantic-cloud-accounts.html /products/buy-atlantic-cloud-accounts/
+Redirect 301 /products/buy-atlantic-cloud-account.html /products/buy-atlantic-cloud-accounts/
+Redirect 301 /products/buy-atlantic-cloud-account/ /products/buy-atlantic-cloud-accounts/
+Redirect 301 /products/buy-azure-accounts.html /products/buy-azure-accounts/
+Redirect 301 /products/buy-azure-account.html /products/buy-azure-accounts/
+Redirect 301 /products/buy-azure-account/ /products/buy-azure-accounts/
+Redirect 301 /products/buy-digitalocean-accounts.html /products/buy-digitalocean-accounts/
+Redirect 301 /products/buy-digitalocean-account.html /products/buy-digitalocean-accounts/
+Redirect 301 /products/buy-digitalocean-account/ /products/buy-digitalocean-accounts/
+Redirect 301 /products/buy-google-cloud-accounts.html /products/buy-google-cloud-accounts/
+Redirect 301 /products/buy-google-cloud-account.html /products/buy-google-cloud-accounts/
+Redirect 301 /products/buy-google-cloud-account/ /products/buy-google-cloud-accounts/
+Redirect 301 /products/buy-heroku-cloud-accounts.html /products/buy-heroku-cloud-accounts/
+Redirect 301 /products/buy-heroku-cloud-account.html /products/buy-heroku-cloud-accounts/
+Redirect 301 /products/buy-heroku-cloud-account/ /products/buy-heroku-cloud-accounts/
+Redirect 301 /products/buy-hetzner-accounts.html /products/buy-hetzner-accounts/
+Redirect 301 /products/buy-hetzner-account.html /products/buy-hetzner-accounts/
+Redirect 301 /products/buy-hetzner-account/ /products/buy-hetzner-accounts/
+Redirect 301 /products/buy-ibm-cloud-accounts.html /products/buy-ibm-cloud-accounts/
+Redirect 301 /products/buy-ibm-cloud-account.html /products/buy-ibm-cloud-accounts/
+Redirect 301 /products/buy-ibm-cloud-account/ /products/buy-ibm-cloud-accounts/
+Redirect 301 /products/buy-icloud-accounts.html /products/buy-icloud-accounts/
+Redirect 301 /products/buy-icloud-account.html /products/buy-icloud-accounts/
+Redirect 301 /products/buy-icloud-account/ /products/buy-icloud-accounts/
+Redirect 301 /products/buy-kamatera-accounts.html /products/buy-kamatera-accounts/
+Redirect 301 /products/buy-kamatera-account.html /products/buy-kamatera-accounts/
+Redirect 301 /products/buy-kamatera-account/ /products/buy-kamatera-accounts/
+Redirect 301 /products/buy-linode-accounts.html /products/buy-linode-accounts/
+Redirect 301 /products/buy-linode-account.html /products/buy-linode-accounts/
+Redirect 301 /products/buy-linode-account/ /products/buy-linode-accounts/
+Redirect 301 /products/buy-oracle-cloud-accounts.html /products/buy-oracle-cloud-accounts/
+Redirect 301 /products/buy-oracle-cloud-account.html /products/buy-oracle-cloud-accounts/
+Redirect 301 /products/buy-oracle-cloud-account/ /products/buy-oracle-cloud-accounts/
+Redirect 301 /products/buy-ovh-cloud-accounts.html /products/buy-ovh-cloud-accounts/
+Redirect 301 /products/buy-ovh-cloud-account.html /products/buy-ovh-cloud-accounts/
+Redirect 301 /products/buy-ovh-cloud-account/ /products/buy-ovh-cloud-accounts/
+Redirect 301 /products/buy-upcloud-accounts.html /products/buy-upcloud-accounts/
+Redirect 301 /products/buy-upcloud-account.html /products/buy-upcloud-accounts/
+Redirect 301 /products/buy-upcloud-account/ /products/buy-upcloud-accounts/
+Redirect 301 /products/buy-civo-cloud-accounts.html /products/buy-civo-cloud-accounts/
+Redirect 301 /products/buy-civo-cloud-account.html /products/buy-civo-cloud-accounts/
+Redirect 301 /products/buy-civo-cloud-account/ /products/buy-civo-cloud-accounts/
+Redirect 301 /products/buy-scaleway-accounts.html /products/buy-scaleway-accounts/
+Redirect 301 /products/buy-scaleway-account.html /products/buy-scaleway-accounts/
+Redirect 301 /products/buy-scaleway-account/ /products/buy-scaleway-accounts/
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType text/javascript "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType image/svg+xml "access plus 1 week"
+ExpiresByType image/jpeg "access plus 1 week"
+ExpiresByType image/webp "access plus 1 week"
+ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml application/json text/xml
+</IfModule>
